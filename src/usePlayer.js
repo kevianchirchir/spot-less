@@ -45,7 +45,6 @@ export default function usePlayer() {
   const [state, setState] = useState(null)
   const [notice, setNotice] = useState('Loading Spotify player…')
   const [deviceId, setDeviceId] = useState(null)
-  const playerRef = useRef(null)
   const deviceIdRef = useRef(null)
   const volTimer = useRef()
   const volAt = useRef(0)
@@ -91,7 +90,6 @@ export default function usePlayer() {
               .catch(setSdkError)
           },
         })
-        playerRef.current = player
 
         player.addListener('ready', async ({ device_id: id }) => {
           if (!active) return
@@ -128,9 +126,7 @@ export default function usePlayer() {
             progress_ms: playback.position ?? 0,
             is_playing: !playback.paused,
             shuffle_state: playback.shuffle,
-            repeat_state: playback.repeat_mode === 2
-              ? 'track'
-              : playback.repeat_mode === 1 ? 'context' : 'off',
+            repeat_state: ['off', 'context', 'track'][playback.repeat_mode] ?? 'off',
             device: {
               ...previous?.device,
               id: deviceIdRef.current,
@@ -170,7 +166,7 @@ export default function usePlayer() {
       clearInterval(poll)
       document.removeEventListener('visibilitychange', onVisibilityChange)
       deviceIdRef.current = null
-      playerRef.current = null
+      clearTimeout(volTimer.current)
       if (player) void player.disconnect()
     }
   }, [refresh])
@@ -194,7 +190,11 @@ export default function usePlayer() {
     }
   }
 
-  const withDevice = (fn) => run((id) => fn(encodeURIComponent(id)))
+  const command = (method, path, params = {}, body) =>
+    run((id) => {
+      const query = new URLSearchParams({ ...params, device_id: id }).toString()
+      return api[method](`${path}?${query}`, body)
+    })
 
   const setVolume = (value) => {
     volAt.current = Date.now()
@@ -204,7 +204,7 @@ export default function usePlayer() {
     })
     clearTimeout(volTimer.current)
     volTimer.current = setTimeout(
-      () => withDevice((id) => api.put(`/me/player/volume?volume_percent=${value}&device_id=${id}`)),
+      () => command('put', '/me/player/volume', { volume_percent: value }),
       150,
     )
   }
@@ -214,17 +214,17 @@ export default function usePlayer() {
     if (!duration) return
     const position = Math.max(0, Math.min(duration, Math.round(positionMs)))
     setState((current) => current && { ...current, progress_ms: position, _receivedAt: Date.now() })
-    withDevice((id) => api.put(`/me/player/seek?position_ms=${position}&device_id=${id}`))
+    command('put', '/me/player/seek', { position_ms: position })
   }
 
   const toggleShuffle = () => {
     const enabled = !state?.shuffle_state
-    withDevice((id) => api.put(`/me/player/shuffle?state=${enabled}&device_id=${id}`))
+    command('put', '/me/player/shuffle', { state: enabled })
   }
 
   const toggleRepeat = () => {
     const mode = state?.repeat_state === 'track' ? 'off' : 'track'
-    withDevice((id) => api.put(`/me/player/repeat?state=${mode}&device_id=${id}`))
+    command('put', '/me/player/repeat', { state: mode })
   }
 
   return {
@@ -237,16 +237,16 @@ export default function usePlayer() {
     setVolume,
     toggleShuffle,
     toggleRepeat,
-    toggle: () => withDevice((id) =>
-      api.put(`/me/player/${state?.is_playing ? 'pause' : 'play'}?device_id=${id}`)),
-    next: () => withDevice((id) => api.post(`/me/player/next?device_id=${id}`)),
-    prev: () => withDevice((id) => api.post(`/me/player/previous?device_id=${id}`)),
-    playContext: (uri) => withDevice((id) =>
-      api.put(`/me/player/play?device_id=${id}`, { context_uri: uri })),
+    toggle: () => command('put', `/me/player/${state?.is_playing ? 'pause' : 'play'}`),
+    next: () => command('post', '/me/player/next'),
+    prev: () => command('post', '/me/player/previous'),
+    playContext: (uri) => command('put', '/me/player/play', {}, { context_uri: uri }),
     playTrack: (uri, context) =>
-      withDevice((id) => api.put(
-        `/me/player/play?device_id=${id}`,
+      command(
+        'put',
+        '/me/player/play',
+        {},
         context ? { context_uri: context, offset: { uri } } : { uris: [uri] },
-      )),
+      ),
   }
 }
