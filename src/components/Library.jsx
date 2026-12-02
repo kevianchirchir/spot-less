@@ -1,0 +1,38 @@
+import { useEffect, useState } from 'react'
+import { api } from '../spotify'
+import { useApp } from '../AppContext'
+import Page from './Page'
+import PlaylistCard from './PlaylistCard'
+import TrackRow from './TrackRow'
+
+export default function Library() {
+  const { playlists } = useApp()
+  const [filter, setFilter] = useState('')
+  const [liked, setLiked] = useState(null)
+
+  useEffect(() => {
+    api.get('/me/tracks?limit=20').then((r) =>
+      setLiked(r.status === 200 ? r.data.items.map((i) => i.track) : [])
+    )
+  }, [])
+
+  const shown = playlists.filter((p) => p.name.toLowerCase().includes(filter.toLowerCase()))
+
+  return (
+    <Page>
+      <h1 className="mb-5 text-3xl font-extrabold">Your Library</h1>
+      <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter playlists"
+        className="mb-6 w-full max-w-sm rounded-full bg-white/10 px-5 py-2.5 outline-none placeholder:text-neutral-400 focus:bg-white/20" />
+
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {shown.map((p) => <PlaylistCard key={p.id} playlist={p} />)}
+      </div>
+      {!shown.length && <p className="text-sm text-neutral-400">No playlists found.</p>}
+
+      <h2 className="mb-3 mt-9 text-[22px] font-extrabold">Liked songs</h2>
+      {liked === null && <p className="text-sm text-neutral-400">Loading…</p>}
+      {liked?.length === 0 && <p className="text-sm text-neutral-400">Nothing here yet.</p>}
+      <ul>{liked?.map((t) => <li key={t.id}><TrackRow track={t} /></li>)}</ul>
+    </Page>
+  )
+}

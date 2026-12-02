@@ -1,0 +1,29 @@
+import { smallImage } from '../spotify'
+import { useApp } from '../AppContext'
+import Icon from './Icon'
+import ArtistLinks from './ArtistLinks'
+import AddToPlaylist from './AddToPlaylist'
+
+export default function TrackRow({ track, context }) {
+  const { player, go } = useApp()
+  return (
+    <div className="group flex items-center gap-3 rounded-md p-2 hover:bg-white/10">
+      <button onClick={() => player.playTrack(track.uri, context)} aria-label={`Play ${track.name}`}
+        className="relative size-10 shrink-0 overflow-hidden rounded bg-neutral-800">
+        <img src={smallImage(track.album?.images)} width="40" height="40" loading="lazy" decoding="async"
+          className="size-10 object-cover" alt="" />
+        <span className="absolute inset-0 grid place-items-center bg-black/60 text-white opacity-0 group-hover:opacity-100">
+          <Icon name="play" className="size-4" />
+        </span>
+      </button>
+      <div className="min-w-0 flex-1">
+        <button onClick={() => go({ view: 'track', id: track.id })}
+          className="block max-w-full truncate text-left text-sm hover:underline">
+          {track.name}
+        </button>
+        <ArtistLinks artists={track.artists} className="text-xs" />
+      </div>
+      <AddToPlaylist uri={track.uri} />
+    </div>
+  )
+}
