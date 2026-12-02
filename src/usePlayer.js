@@ -4,6 +4,9 @@ import { api } from './spotify'
 let sdkPromise
 
 function loadSpotifySdk() {
+  
+  // Reuse the SDK instance and an in-progress load so React effects do not
+  // create duplicate <script> elements or readiness callbacks.
   if (window.Spotify?.Player) return Promise.resolve()
   if (sdkPromise) return sdkPromise
 
@@ -55,6 +58,9 @@ export default function usePlayer() {
       if (r.status !== 200 || !r.data) return r
       setState((prev) => {
         const device = { ...r.data.device }
+
+        // Polling can briefly report the old volume. Keep the optimistic value
+        // visible until the debounced volume request has settled.
         if (prev?.device && Date.now() - volAt.current < 3000) {
           device.volume_percent = prev.device.volume_percent
         }
@@ -126,6 +132,8 @@ export default function usePlayer() {
             progress_ms: playback.position ?? 0,
             is_playing: !playback.paused,
             shuffle_state: playback.shuffle,
+
+            // Spotify uses 0 = off, 1 = context, and 2 = track.
             repeat_state: ['off', 'context', 'track'][playback.repeat_mode] ?? 'off',
             device: {
               ...previous?.device,
@@ -166,6 +174,8 @@ export default function usePlayer() {
       clearInterval(poll)
       document.removeEventListener('visibilitychange', onVisibilityChange)
       deviceIdRef.current = null
+
+      // Prevent a volume update or SDK action from running after unmount.
       clearTimeout(volTimer.current)
       if (player) void player.disconnect()
     }
@@ -183,6 +193,8 @@ export default function usePlayer() {
       } else {
         setNotice('')
       }
+
+      // Let Spotify update before refreshing the current playback state.
       setTimeout(refresh, 400)
       return result
     } catch (error) {
@@ -203,6 +215,9 @@ export default function usePlayer() {
       device: { ...current.device, volume_percent: value },
     })
     clearTimeout(volTimer.current)
+
+    // Update the slider immediately, but wait until dragging pauses before
+    // sending a volume request to Spotify.
     volTimer.current = setTimeout(
       () => command('put', '/me/player/volume', { volume_percent: value }),
       150,
