@@ -1,6 +1,4 @@
-
-
-<img width="300" height="300" alt="Untitled-1" src="https://github.com/user-attachments/assets/e6bcd368-6699-450f-b364-f3243c9bcd71" />
+<img width="692" height="300" alt="spotless banner" src="https://github.com/user-attachments/assets/649d36a4-ae32-4523-ae49-231d3a44af19" />
 #Spotless
 A lightweight Spotify desktop client built with React and Python, designed to provide a cleaner music-listening experience without the overhead of a traditional desktop application.
 
