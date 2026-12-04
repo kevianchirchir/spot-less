@@ -1,36 +1,42 @@
-# React + Vite
 
-## Desktop app
+<img width="1890" height="1417" alt="spotless icon glow no background" src="https://github.com/user-attachments/assets/4da4b677-106a-46b3-a4e8-643fb49141fc" />
+#Spotless
+A lightweight Spotify desktop client built with React and Python, designed to provide a cleaner music-listening experience without the overhead of a traditional desktop application.
 
-Install the Python dependency and build/start the pywebview desktop window:
+## Preview
 
-```powershell
-python -m pip install -r requirements.txt
-npm run desktop
-```
+<p align="center">
+  <img width="1920" height="1080" alt="spotless preview" src="https://github.com/user-attachments/assets/7b704d9d-c878-45f6-9a71-087a01656f9c" />
+</p>
 
-For Spotify sign-in, add `http://127.0.0.1:8888/callback` to the app's Redirect URIs in the Spotify Developer Dashboard. If you registered a different loopback callback, set `SPOTIFY_REDIRECT_URI` to that exact URI before launching; the URI must match exactly. Playback requires Spotify Premium.
+## Performance Analysis
 
-For frontend development, run `npm run dev` and, in a second terminal, start the desktop window against the Vite server:
+**How does Spotless compare to the official Spotify desktop application?**
 
-```powershell
-$env:PYWEBVIEW_URL = "http://127.0.0.1:5173"
-python backend/main.py
-```
+Performance benchmarks were conducted locally to evaluate memory consumption and time-to-playback, measuring how efficiently each application delivers its core listening experience.
+<img width="1890" height="1417" alt="comparison" src="https://github.com/user-attachments/assets/3f21b3cb-6bc6-4dcc-bbfd-d73361c00099" />
 
-Playback uses Spotify's official Web Playback SDK inside the app's existing WebView; it does not start the Spotify desktop app or a separate librespot process. Existing users must sign in again once to grant the `streaming` permission.
+### Key Takeaways
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+- **61.4% less RAM usage** — Spotless consumes considerably less memory in the tested configuration.
+- **12.6% faster time-to-playback** — Reaches a playable state approximately one second sooner on average.
+- **Minimal interface** — A streamlined design that prioritizes music playback over recommendations and promotional content.
 
-Currently, two official plugins are available:
+<sub>Benchmarks are based on local testing and are subject to variation depending on system conditions, application state, and network conditions. Results represent initial benchmark testing rather than independently verified performance claims.</sub>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Built With
 
-## React Compiler
+- **[React](https://react.dev/)** — Frontend interface
+- **[Python](https://www.python.org/)** — Desktop application backend
+- **[PyWebView](https://pywebview.flowrutter.org/)** — Native desktop window integration
+- **[Vite](https://vitejs.dev/)** — Frontend development and build tooling
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Project Goals
 
-## Expanding the ESLint configuration
+Spotless was built around three core principles:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Performance:** Reduce unnecessary resource consumption.
+- **Simplicity:** Keep the interface focused and distraction-free.
+- **Efficiency:** Minimize the time between launching the application and enjoying music.distraction-free.
+
+Efficiency: Minimize the time between launching the application and enjoying music.
