@@ -4,22 +4,20 @@
 <br>
 A lightweight Spotify desktop client built with React and Python, designed to provide a cleaner music-listening experience without the overhead of a traditional desktop application.
 
-## Preview
-
+<h2 align="center">Preview</h2>
 <p align="center">
-  <img width="1920" height="1080" alt="spotless preview" src="https://github.com/user-attachments/assets/7b704d9d-c878-45f6-9a71-087a01656f9c" />
+<img width="1920" height="1080" alt="spotless preivew" src="https://github.com/user-attachments/assets/8b1d7e06-97c2-44fa-a939-69df60e9d97f" />
 </p>
 
-## Performance Analysis
-
+<h2 align="center">Performance Analysis</h2>
 **How does Spotless compare to the official Spotify desktop application?**
 
 Performance benchmarks were conducted locally to evaluate memory consumption and time-to-playback, measuring how efficiently each application delivers its core listening experience.
-<img width="1890" height="1417" alt="comparison" src="https://github.com/user-attachments/assets/3f21b3cb-6bc6-4dcc-bbfd-d73361c00099" />
+<img width="1890" height="1417" alt="comparison" src="https://github.com/user-attachments/assets/d508368f-baea-42b9-b501-ccf931fecee5" />
 
 ### Key Takeaways
 
-- **61.4% less RAM usage** — Spotless consumes considerably less memory in the tested configuration.
+- **60% less RAM usage** — Spotless consumes considerably less memory in the tested configuration.
 - **12.6% faster time-to-playback** — Reaches a playable state approximately one second sooner on average.
 - **Minimal interface** — A streamlined design that prioritizes music playback over recommendations and promotional content.
 
