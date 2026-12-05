@@ -1,16 +1,26 @@
-# React + Vite
+<p align="center">
+  <img width="692" height="300" alt="spotless banner" src="https://github.com/user-attachments/assets/649d36a4-ae32-4523-ae49-231d3a44af19" />
+</p>
+<br>
+<p align="center">A lightweight Spotify desktop client built with React and Python, designed to provide a cleaner music-listening experience without the overhead of a traditional desktop application.</p>
 
-## Desktop app
+<h2 align="center">Preview</h2>
+<p align="center">
+<img width="1920" height="1080" alt="spotless preivew" src="https://github.com/user-attachments/assets/8b1d7e06-97c2-44fa-a939-69df60e9d97f" />
+</p>
 
-Install the Python dependency and build/start the pywebview desktop window:
+<h1 align="center">Performance Analysis</h1>
+<p align="center">How does Spotless compare to the official Spotify desktop application?</p>
+<br>
+<img width="1890" height="1417" alt="comparison" src="https://github.com/user-attachments/assets/d508368f-baea-42b9-b501-ccf931fecee5" />
 
-```powershell
-python -m pip install -r requirements.txt
-npm run desktop
-```
+### Key Takeaways
 
-For Spotify sign-in, add `http://127.0.0.1:8888/callback` to the app's Redirect URIs in the Spotify Developer Dashboard. If you registered a different loopback callback, set `SPOTIFY_REDIRECT_URI` to that exact URI before launching; the URI must match exactly. Playback requires Spotify Premium.
+- **60% less RAM usage** — Spotless consumes considerably less memory in the tested configuration.
+- **12.6% faster time-to-playback** — Reaches a playable state approximately one second sooner on average.
+- **Minimal interface** — A streamlined design that prioritizes music playback over recommendations and promotional content.
 
+<<<<<<< HEAD
 ## Package a Windows executable
 
 Install the build dependencies and create a standalone `Re-Spotify.exe`:
@@ -24,25 +34,23 @@ npm run package
 The executable is written to `dist\Re-Spotify.exe`. It includes the built React frontend and does not require Node.js or a source checkout to run.
 
 For frontend development, run `npm run dev` and, in a second terminal, start the desktop window against the Vite server:
+=======
+<sub>Benchmarks are based on local testing and are subject to variation depending on system conditions, application state, and network conditions. Results represent initial benchmark testing rather than independently verified performance claims.</sub>
+>>>>>>> 228bec44e8c43dacb29b13ad107183d8692e63aa
 
-```powershell
-$env:PYWEBVIEW_URL = "http://127.0.0.1:5173"
-python backend/main.py
-```
+## Built With
 
-Playback uses Spotify's official Web Playback SDK inside the app's existing WebView; it does not start the Spotify desktop app or a separate librespot process. Existing users must sign in again once to grant the `streaming` permission.
+- **[React](https://react.dev/)** — Frontend interface
+- **[Python](https://www.python.org/)** — Desktop application backend
+- **[PyWebView](https://pywebview.flowrutter.org/)** — Native desktop window integration
+- **[Vite](https://vitejs.dev/)** — Frontend development and build tooling
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Goals
 
-Currently, two official plugins are available:
+Spotless was built around three core principles:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Performance:** Reduce unnecessary resource consumption.
+- **Simplicity:** Keep the interface focused and distraction-free.
+- **Efficiency:** Minimize the time between launching the application and enjoying music.distraction-free.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Efficiency: Minimize the time between launching the application and enjoying music.
