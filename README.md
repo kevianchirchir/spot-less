@@ -11,6 +11,18 @@ npm run desktop
 
 For Spotify sign-in, add `http://127.0.0.1:8888/callback` to the app's Redirect URIs in the Spotify Developer Dashboard. If you registered a different loopback callback, set `SPOTIFY_REDIRECT_URI` to that exact URI before launching; the URI must match exactly. Playback requires Spotify Premium.
 
+## Package a Windows executable
+
+Install the build dependencies and create a standalone `Re-Spotify.exe`:
+
+```powershell
+python -m pip install -r requirements.txt
+npm install
+npm run package
+```
+
+The executable is written to `dist\Re-Spotify.exe`. It includes the built React frontend and does not require Node.js or a source checkout to run.
+
 For frontend development, run `npm run dev` and, in a second terminal, start the desktop window against the Vite server:
 
 ```powershell

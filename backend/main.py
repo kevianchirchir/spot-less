@@ -1,14 +1,10 @@
-"""Backend entry point for the Re-Spotify (I will change the name) desktop application.
-
-Handles Spotify sign-in, token management, Web API requests, and the pywebview
-window. The frontend accesses the Api class through pywebview's JavaScript bridge.
-"""
 
 import base64
 import hashlib
 import json
 import os
 import secrets
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -19,8 +15,11 @@ from pathlib import Path
 
 import webview
 
-# Resolve paths from this file rather than relying on the shell's working directory.
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+# Resolve paths for both normal Python launches and the PyInstaller bundle.
+if getattr(sys, "frozen", False):
+    PROJECT_ROOT = Path(sys._MEIPASS)
+else:
+    PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DIST_ENTRY = PROJECT_ROOT / "dist" / "index.html"
 
 # Spotify OAuth configuration. Environment variables can override these defaults.

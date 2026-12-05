@@ -98,7 +98,7 @@ export default function App() {
     body = (
       <div className="grid min-h-0 flex-1 place-items-center overflow-y-auto px-6 py-10">
         <div className="flex w-full max-w-md flex-col items-center gap-4 rounded-2xl bg-[#121212] p-8 text-center">
-          <div className="grid size-14 place-items-center rounded-full bg-[#1ed760]/10 text-2xl text-[#1ed760]" aria-hidden="true">
+          <div className="grid size-14 place-items-center rounded-full bg-[#28dbff]/10 text-2xl text-[#28dbff]" aria-hidden="true">
             ♪
           </div>
           <div>
@@ -110,7 +110,7 @@ export default function App() {
           <button
             onClick={login}
             disabled={signingIn}
-            className="rounded-full bg-[#1ed760] px-8 py-3 font-bold text-black transition hover:scale-[1.02] hover:bg-[#3be477] disabled:cursor-wait disabled:opacity-60"
+            className="rounded-full bg-[#28dbff] px-8 py-3 font-bold text-black transition hover:scale-[1.02] hover:bg-[#28dbff] disabled:cursor-wait disabled:opacity-60"
           >
             {signingIn ? 'Waiting for Spotify…' : 'Continue with Spotify'}
           </button>

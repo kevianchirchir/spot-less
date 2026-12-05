@@ -30,7 +30,7 @@ export default function ArtistPage({ id }) {
       </header>
 
       <button onClick={() => player.playContext(a.uri)} aria-label="Play artist"
-        className="mb-6 grid size-12 place-items-center rounded-full bg-[#1ed760] text-black hover:scale-105">
+        className="mb-6 grid size-12 place-items-center rounded-full bg-[#28dbff] text-black hover:scale-105">
         <Icon name="play" />
       </button>
 

@@ -24,7 +24,7 @@ export default function BottomBar() {
   )
   const sliderValue = seekPreview && seekPreview.trackId === track?.id ? seekPreview.position : elapsed
   const small = 'p-2 hover:text-white'
-  const tone = (on) => (on ? 'text-[#1ed760]' : 'text-neutral-400')
+  const tone = (on) => (on ? 'text-[#28dbff]' : 'text-neutral-400')
 
   useEffect(() => {
     const timer = setInterval(() => setClock(Date.now()), 250)
@@ -92,7 +92,7 @@ export default function BottomBar() {
             onKeyUp={(e) => finishSeek(e.currentTarget.value)}
             onBlur={(e) => finishSeek(e.currentTarget.value)}
             onChange={(e) => setSeekPreview({ trackId: track.id, position: Number(e.target.value) })}
-            className="h-1 min-w-0 flex-1 cursor-pointer accent-[#1ed760] disabled:cursor-not-allowed disabled:opacity-40"
+            className="h-1 min-w-0 flex-1 cursor-pointer accent-[#28dbff] disabled:cursor-not-allowed disabled:opacity-40"
           />
           <span className="w-8">{mmss(duration)}</span>
         </div>
@@ -104,7 +104,7 @@ export default function BottomBar() {
         <input type="range" min="0" max="100" aria-label="Volume" disabled={!state}
           value={state?.device?.volume_percent ?? 0}
           onChange={(e) => setVolume(Number(e.target.value))}
-          className="w-24 accent-[#1ed760]" />
+          className="w-24 accent-[#28dbff]" />
       </div>
     </footer>
   )

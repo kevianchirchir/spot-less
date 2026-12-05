@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "desktop": "npm run build && python backend/main.py"
+    "desktop": "npm run build && python backend/main.py",
+    "package": "npm run build && pyinstaller Re-Spotify.spec --noconfirm"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

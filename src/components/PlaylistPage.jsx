@@ -23,7 +23,7 @@ export default function PlaylistPage({ playlist }) {
       </header>
 
       <button onClick={() => player.playContext(playlist.uri)} aria-label="Play playlist"
-        className="mb-6 grid size-12 place-items-center rounded-full bg-[#1ed760] text-black hover:scale-105">
+        className="mb-6 grid size-12 place-items-center rounded-full bg-[#28dbff] text-black hover:scale-105">
         <Icon name="play" />
       </button>
 

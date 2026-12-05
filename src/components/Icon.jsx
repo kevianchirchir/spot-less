@@ -9,7 +9,7 @@ const paths = {
   close: <path d="M6 6l12 12M18 6L6 18" />,
   prev: <path d="M19 5L9 12l10 7zM5 5v14" />,
   next: <path d="M5 5l10 7-10 7zM19 5v14" />,
-  shuffle: <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />,
+  shuffle: <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>,
   repeat: <><path d="m17 2 4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" /><path d="m7 22-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" /><path d="M11 10h1v4" /></>,
   volume: <path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 010 6" />,
   play: <path d="M7 4l13 8-13 8z" fill="currentColor" />,
